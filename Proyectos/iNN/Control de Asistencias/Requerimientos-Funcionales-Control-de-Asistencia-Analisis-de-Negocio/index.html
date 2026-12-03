@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -3721,11 +3721,11 @@
 <tbody>
 <tr>
 <td>Versión</td>
-<td>2.0</td>
+<td>2.2</td>
 </tr>
 <tr>
 <td>Fecha</td>
-<td>2026-10-28</td>
+<td>2026-11-20</td>
 </tr>
 <tr>
 <td>Estado</td>
@@ -4365,7 +4365,7 @@
 <tr>
 <td>Empresa RH</td>
 <td>No</td>
-<td>Es distinta de "Empresa" y se elige por separado, sin depender de la sucursal ni de la empresa. Se usa como filtro en "Consulta Prenómina".</td>
+<td>Es distinta de "Empresa". Viene asignada automáticamente desde que se crea el empleado y no se cambia. Se muestra en la prenómina manual y se usa como filtro en "Consulta Prenómina".</td>
 </tr>
 <tr>
 <td>Empresa</td>
@@ -4384,7 +4384,7 @@
 <h3 id="reglas-de-negocio_2">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_2" title="Permanent link">&para;</a></h3>
 <p><strong>RN-2.1</strong> No se agrega un campo "Proceso" nuevo al expediente. La prenómina usa el "Proceso (Área RH)" y el "Departamento asignado", que ya existen.</p>
 <p><strong>RN-2.2</strong> Un empleado entra a la prenómina por grupo si tiene alguna de las áreas RH del grupo, y por departamento si tiene ese departamento asignado; en los dos casos, además, su periodicidad debe coincidir con el tipo de periodo elegido.</p>
-<p><strong>RN-2.3</strong> La empresa del expediente se obtiene de la sucursal asignada: al elegir la sucursal, la empresa toma la de esa sucursal. La empresa RH es independiente de la sucursal y de la empresa, y se elige por separado.</p>
+<p><strong>RN-2.3</strong> La empresa del expediente se obtiene de la sucursal asignada: al elegir la sucursal, la empresa toma la de esa sucursal. La empresa RH viene asignada automáticamente desde que se crea el empleado en el expediente y no se cambia; es independiente de la sucursal y de la empresa.</p>
 <p><strong>RN-2.4</strong> Cada cambio al Proceso (Área RH), turno, periodicidad, departamento, sucursal o empresa del expediente se registra en la bitácora del empleado con el valor anterior.</p>
 <h3 id="criterios-de-aceptación_2">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_2" title="Permanent link">&para;</a></h3>
 <p><strong>CA-2.1.1 — Sin campo "Proceso" nuevo</strong> Dado que se abre el expediente de un empleado Cuando se revisan sus campos Entonces no existe un campo "Proceso" nuevo, y la prenómina usa "Proceso (Área RH)" y "Departamento asignado".</p>
@@ -4622,6 +4622,11 @@
 <td>Dato del empleado.</td>
 </tr>
 <tr>
+<td>Empresa RH</td>
+<td>Nombre de la Empresa RH del empleado.</td>
+<td>Dato del expediente: viene asignada automáticamente desde que se crea el empleado y no se cambia.</td>
+</tr>
+<tr>
 <td>Turno</td>
 <td>Turno en el que trabaja el empleado.</td>
 <td>Dato del expediente.</td>
@@ -4750,7 +4755,7 @@
 <p><strong>RN-3.24</strong> No aparecen en la búsqueda los empleados que ya están en otra prenómina activa o en una cerrada del mismo periodo. Sí aparecen los empleados dados de baja o inactivos.</p>
 <p><strong>RN-3.25</strong> Si la búsqueda no trae empleados, el sistema muestra "No se encontraron empleados con los filtros seleccionados."</p>
 <p><strong>RN-3.26</strong> Mientras la prenómina esté Activo, la nominista puede cambiar los criterios y volver a buscar. Si ya hay cambios capturados (un concepto distinto a la asistencia por defecto, horas extra, o un empleado agregado o quitado), al presionar Buscar el sistema avisa: "Al cambiar los filtros se perderá lo que capturaste en esta prenómina. ¿Deseas continuar?", con Continuar y Cancelar. Con Continuar, la lista se reemplaza y se pierde lo capturado; con Cancelar, todo queda igual.</p>
-<p><strong>RN-3.8</strong> La prenómina muestra por cada empleado los datos de la tabla de columnas de esta descripción, seguidos de una columna por cada día del periodo (semanal o quincenal).</p>
+<p><strong>RN-3.8</strong> La prenómina muestra por cada empleado los datos de la tabla de columnas de esta descripción, seguidos de una columna por cada día del periodo (semanal o quincenal). La columna "Empresa RH" muestra el nombre de la Empresa RH que el empleado siempre trae en su expediente; si el expediente cambia, muestra el valor actual mientras la prenómina esté Activo, y una vez cerrada ya no cambia. Esta columna se muestra solo en la prenómina manual: no está en la Prenómina Gasto, ni en "Consulta Prenómina" ni en su Excel.</p>
 <h3 id="criterios-de-aceptación_7">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_7" title="Permanent link">&para;</a></h3>
 <p><strong>CA-3.3.1 — Búsqueda con filtros</strong> Dado que la nominista capturó la sucursal, un grupo o un departamento, el tipo de periodo y el periodo Cuando presiona Buscar Entonces se traen todos los empleados que cumplen los filtros.</p>
 <p><strong>CA-3.3.2 — Grupo o departamento, uno solo</strong> Dado que la nominista eligió un grupo de área RH Cuando intenta elegir también un departamento Entonces el sistema no lo permite; solo puede quedar uno de los dos.</p>
@@ -4766,8 +4771,9 @@
 <p><strong>CA-3.3.12 — Advertencia al volver a buscar</strong> Dado que la prenómina ya tiene un concepto distinto a la asistencia por defecto, horas extra, o un empleado agregado o quitado Cuando la nominista cambia un criterio y presiona Buscar Entonces ve la advertencia con las opciones Continuar y Cancelar.</p>
 <p><strong>CA-3.3.13 — Continuar o cancelar</strong> Dado que el sistema mostró la advertencia Cuando la nominista elige Continuar o Cancelar Entonces con Continuar la lista se reemplaza y se pierde lo capturado, y con Cancelar todo queda como estaba.</p>
 <p><strong>CA-3.3.14 — Sin cambios, sin advertencia</strong> Dado que la prenómina no tiene cambios capturados Cuando la nominista cambia un criterio y presiona Buscar Entonces la búsqueda se hace sin advertencia.</p>
-<p><strong>CA-3.3.15 — Datos del empleado</strong> Dado que se cargaron los empleados Cuando la nominista abre el detalle Entonces ve por empleado el número de nómina, el personal, el estatus personal, el RFC, el "Proceso (Área RH)", el turno y la sucursal.</p>
+<p><strong>CA-3.3.15 — Datos del empleado</strong> Dado que se cargaron los empleados Cuando la nominista abre el detalle Entonces ve por empleado el número de nómina, el personal, el estatus personal, el RFC, el "Proceso (Área RH)", la Empresa RH, el turno y la sucursal.</p>
 <p><strong>CA-3.3.16 — Días del periodo</strong> Dado que el periodo es semanal o quincenal Cuando se carga el detalle Entonces se muestra una columna por cada día del periodo, con una celda de horas extra a la derecha de cada día y una columna final de horas extra totales.</p>
+<p><strong>CA-3.3.17 — Empresa RH solo en la prenómina manual</strong> Dado que se cargaron los empleados en la prenómina manual Cuando la nominista abre el detalle y Recursos Humanos abre "Consulta Prenómina" y su Excel Entonces la prenómina manual muestra la columna "Empresa RH" con el nombre de la Empresa RH de cada empleado, y la consulta y su Excel no la muestran.</p>
 <h3 id="casos-de-prueba_7">Casos de prueba<a class="headerlink" href="#casos-de-prueba_7" title="Permanent link">&para;</a></h3>
 <p><strong>CP-3.3.1 — Búsqueda por grupo (camino feliz)</strong> Verifica: CA-3.3.1 · RN-3.7 Dado que Ana eligió la sucursal "Norte", el grupo "Operación", el tipo "Semanal" y la semana 41, y hay 10 empleados de ese grupo con periodicidad "Semanal" Cuando presiona Buscar Entonces aparecen esos 10 empleados.</p>
 <p><strong>CP-3.3.2 — Búsqueda por departamento (camino feliz)</strong> Verifica: CA-3.3.1 · RN-3.7 Dado que Ana eligió la sucursal "Norte", el departamento "Producción", el tipo "Semanal" y la semana 41 Cuando presiona Buscar Entonces aparecen todos los empleados de "Producción" con periodicidad "Semanal".</p>
@@ -4788,9 +4794,10 @@
 <p><strong>CP-3.3.17 — Continuar reemplaza la lista (alternativo)</strong> Verifica: CA-3.3.13 · RN-3.26 Dado que Ana ve la advertencia Cuando elige Continuar Entonces la lista se reemplaza y se pierde lo capturado.</p>
 <p><strong>CP-3.3.18 — Cancelar conserva lo capturado (alternativo)</strong> Verifica: CA-3.3.13 · RN-3.26 Dado que Ana ve la advertencia Cuando elige Cancelar Entonces la lista y lo capturado quedan como estaban.</p>
 <p><strong>CP-3.3.19 — Sin cambios, sin advertencia (alternativo)</strong> Verifica: CA-3.3.14 · RN-3.26 Dado que Ana no ha capturado nada Cuando cambia el periodo y presiona Buscar Entonces busca sin mostrar advertencia.</p>
-<p><strong>CP-3.3.20 — Datos del empleado visibles (camino feliz)</strong> Verifica: CA-3.3.15 · RN-3.8 Dado que se cargó un empleado Cuando Ana abre el detalle Entonces ve su número de nómina, nombre, estatus, RFC, "Proceso (Área RH)", turno y sucursal.</p>
+<p><strong>CP-3.3.20 — Datos del empleado visibles (camino feliz)</strong> Verifica: CA-3.3.15 · RN-3.8 Dado que se cargó un empleado Cuando Ana abre el detalle Entonces ve su número de nómina, nombre, estatus, RFC, "Proceso (Área RH)", Empresa RH, turno y sucursal.</p>
 <p><strong>CP-3.3.21 — Periodo semanal (camino feliz)</strong> Verifica: CA-3.3.16 · RN-3.8 Dado que el periodo es semanal de 7 días Cuando se carga el detalle Entonces hay 7 columnas de días, cada una con su celda de horas extra, y una columna final de horas extra totales.</p>
 <p><strong>CP-3.3.22 — Periodo quincenal (alternativo)</strong> Verifica: CA-3.3.16 · RN-3.8 Dado que el periodo es quincenal de 15 días Cuando se carga el detalle Entonces hay 15 columnas de días.</p>
+<p><strong>CP-3.3.23 — Empresa RH solo en la prenómina manual (validación)</strong> Verifica: CA-3.3.17 · RN-3.8 Dado que Luis tiene la Empresa RH "Grupo A" en su expediente y está en la prenómina de Ana Cuando Ana abre el detalle y Recursos Humanos abre "Consulta Prenómina" y exporta su Excel Entonces el detalle muestra "Grupo A" en la columna "Empresa RH", y ni la consulta ni su Excel tienen esa columna.</p>
 <table>
 <thead>
 <tr>
@@ -4879,6 +4886,11 @@
 <td>CA-3.3.16</td>
 <td>CP-3.3.21, CP-3.3.22</td>
 <td>Camino feliz, Alternativo</td>
+</tr>
+<tr>
+<td>CA-3.3.17</td>
+<td>CP-3.3.23</td>
+<td>Validación</td>
 </tr>
 </tbody>
 </table>
@@ -5686,7 +5698,7 @@
 <p>Como Recursos Humanos, quiero filtrar por empresa RH, tipo de periodo y periodo (y, si quiero, por una persona), para ver la información cerrada de los empleados que corresponden.</p>
 <h3 id="reglas-de-negocio_18">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_18" title="Permanent link">&para;</a></h3>
 <p><strong>RN-8.1</strong> El módulo "Consulta Prenómina" es accesible solo para Recursos Humanos general y permite filtrar por una empresa RH, tipo de periodo de nómina y periodo de nómina (obligatorios), y por una persona, por nombre (opcional). Cada filtro permite un solo valor, y para elegir una persona se requiere haber elegido antes la empresa RH. Los empleados se cargan según la empresa RH y su periodicidad, y el periodo solo muestra los del tipo elegido. Muestra a todos los empleados de esa empresa RH en el expediente, con la información capturada en la prenómina ya cerrada.</p>
-<p><strong>RN-8.2</strong> La "empresa RH" es un campo del expediente distinto de la "empresa" del expediente, que ya no se usa para cargar empleados. El filtro usa la empresa RH. La empresa del expediente se obtiene de la sucursal asignada; la empresa RH es independiente de ambas y se elige por separado.</p>
+<p><strong>RN-8.2</strong> La "empresa RH" es un campo del expediente distinto de la "empresa" del expediente, que ya no se usa para cargar empleados. El filtro usa la empresa RH. La empresa del expediente se obtiene de la sucursal asignada; la empresa RH viene asignada automáticamente al crear el empleado y es independiente de ambas.</p>
 <p><strong>RN-8.3</strong> La información de un empleado solo aparece cuando su nómina ya está cerrada.</p>
 <h3 id="criterios-de-aceptación_18">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_18" title="Permanent link">&para;</a></h3>
 <p><strong>CA-8.1.1 — Filtros de la consulta</strong> Dado que una persona de Recursos Humanos entra a "Consulta Prenómina" Cuando abre el módulo Entonces puede filtrar por una empresa RH, tipo de periodo y periodo, y opcionalmente por una persona por nombre; el periodo solo muestra los del tipo elegido.</p>
@@ -6931,7 +6943,7 @@
 <h2 id="hu-152--validar-mi-identidad-antes-de-checar">HU-15.2 — Validar mi identidad antes de checar<a class="headerlink" href="#hu-152--validar-mi-identidad-antes-de-checar" title="Permanent link">&para;</a></h2>
 <p>Como Recursos Humanos, quiero que la app valide el usuario, la clave de confianza del teléfono y la biometría local, para que nadie checque por otra persona.</p>
 <h3 id="reglas-de-negocio_34">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_34" title="Permanent link">&para;</a></h3>
-<p><strong>RN-15.5</strong> Para checar desde InnovApp se valida, en este orden: (1) que el usuario esté ligado a una persona de Biostar, (2) que la clave de confianza del teléfono coincida con la que Recursos Humanos autorizó (RF-17) y (3) que la biometría local del teléfono sea exitosa. Una checada solo es válida si se cumplen las tres validaciones. La biometría local confirma que quien usa el teléfono está registrado en él. La biometría se pide cada vez que la persona elige una opción de checada: solo si es exitosa se inserta el registro de asistencia en Biostar y, si no lo es, no se registra asistencia.</p>
+<p><strong>RN-15.5</strong> Para checar desde InnovApp se valida, en este orden: (1) que el usuario esté ligado a una persona de Biostar, (2) que la clave de confianza del teléfono coincida con la que Recursos Humanos autorizó (RF-17) y que esa autorización esté vigente y (3) que la biometría local del teléfono sea exitosa. Una checada solo es válida si se cumplen las tres validaciones. La biometría local confirma que quien usa el teléfono está registrado en él. La biometría se pide cada vez que la persona elige una opción de checada: solo si es exitosa se inserta el registro de asistencia en Biostar y, si no lo es, no se registra asistencia.</p>
 <p><strong>RN-15.6</strong> El usuario de InnovApp se liga con la persona de Biostar mediante la CURP, que se usa solo como dato de enlace. Si no la encuentra, muestra "Usuario no encontrado. Contacta a Recursos Humanos." y no permite checar.</p>
 <p><strong>RN-15.9</strong> La CURP no se registra en bitácoras técnicas ni se muestra completa en mensajes.</p>
 <h3 id="criterios-de-aceptación_34">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_34" title="Permanent link">&para;</a></h3>
@@ -7251,7 +7263,7 @@
 <h2 id="objetivo_18">Objetivo<a class="headerlink" href="#objetivo_18" title="Permanent link">&para;</a></h2>
 <p>Que cada persona solo pueda checar desde un teléfono que Recursos Humanos haya autorizado.</p>
 <h2 id="descripción_18">Descripción<a class="headerlink" href="#descripción_18" title="Permanent link">&para;</a></h2>
-<p>Para checar desde InnovApp, el teléfono de cada persona necesita la confianza de Recursos Humanos. Al entrar por primera vez, la app comprueba que la persona exista en Biostar mediante la CURP y genera una clave de confianza que une a la persona con ese teléfono. La clave se genera una sola vez y se guarda solo en el teléfono. Con ella se crea una solicitud en el subproceso nuevo "Autorización Asistencia Remota", dentro del proceso "Recursos Humanos", donde Recursos Humanos general la autoriza o la deniega. Si la persona cambia de teléfono, la clave no coincide, no puede checar y debe pedir una nueva autorización; el teléfono anterior sigue activo hasta que se autorice el nuevo. Una persona solo puede usar un teléfono para checar. Al autorizar, Business Suite valida con la API de Biostar que el empleado exista en las dos plataformas; sin esa relación no se puede autorizar. Cada solicitud nueva se avisa por correo al encargado de autorizar de Recursos Humanos, con quién la solicita y de qué empresa.</p>
+<p>Para checar desde InnovApp, el teléfono de cada persona necesita la confianza de Recursos Humanos. Al entrar por primera vez, la app comprueba que la persona exista en Biostar mediante la CURP y genera una clave de confianza que une a la persona con ese teléfono. La clave se genera una sola vez y se guarda solo en el teléfono. Con ella se crea una solicitud en el subproceso nuevo "Autorización Asistencia Remota", dentro del proceso "Recursos Humanos", donde Recursos Humanos general la autoriza o la deniega. Si la persona cambia de teléfono, la clave no coincide, no puede checar y debe pedir una nueva autorización; el teléfono anterior sigue activo hasta que se autorice el nuevo. Una persona solo puede usar un teléfono para checar. Al autorizar, Business Suite valida con la API de Biostar que el empleado exista en las dos plataformas; sin esa relación no se puede autorizar. Cada solicitud nueva se avisa por correo al encargado de autorizar de Recursos Humanos, con quién la solicita y de qué empresa. Al autorizar, Recursos Humanos elige la vigencia de la autorización (para siempre, por horas o hasta una fecha) y puede ampliarla mientras esté vigente.</p>
 <table>
 <thead>
 <tr>
@@ -7348,9 +7360,9 @@
 <h3 id="reglas-de-negocio_40">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_40" title="Permanent link">&para;</a></h3>
 <p><strong>RN-17.7</strong> Solo Recursos Humanos general ve y resuelve las solicitudes de "Autorización Asistencia Remota".</p>
 <p><strong>RN-17.8</strong> Cada solicitud muestra, completos, nombre, número de nómina, RFC, CURP, área, departamento asignado, puesto, turno, Proceso (Área RH), sucursal asignada y empresa asignada, tomados del expediente, y el modelo del dispositivo. Tiene las acciones Autorizar y Denegar.</p>
-<p><strong>RN-17.9</strong> Si se autoriza, la persona puede checar con ese teléfono. Si se deniega, no puede, y puede volver a solicitar la autorización sin límite de veces.</p>
+<p><strong>RN-17.9</strong> Si se autoriza, la persona puede checar con ese teléfono mientras la autorización esté vigente (RN-17.26 a RN-17.36). Si se deniega, no puede, y puede volver a solicitar la autorización sin límite de veces.</p>
 <p><strong>RN-17.10</strong> Al denegar, Recursos Humanos puede escribir un motivo, que es opcional.</p>
-<p><strong>RN-17.11</strong> La bandeja se puede filtrar por estado (Pendiente, Autorizada, Denegada y Revocada).</p>
+<p><strong>RN-17.11</strong> La bandeja se puede filtrar por estado (Pendiente, Autorizada, Denegada, Revocada y Vencida).</p>
 <p><strong>RN-17.12</strong> Cada resolución queda registrada con la fecha, la persona, quien la resolvió y el motivo, si lo hay.</p>
 <p><strong>RN-17.19</strong> Al autorizar una solicitud, Business Suite valida con la API de Biostar que el empleado exista en su base de datos y que haya relación (match) entre el empleado de Business Suite y el de Biostar, mediante la CURP. Si no hay match, no deja autorizar y muestra el motivo; por defecto: "No se puede autorizar: el empleado no existe en Biostar." (UI-UX puede cambiar el texto). El empleado debe estar en las dos plataformas. Denegar no requiere esta validación.</p>
 <h3 id="criterios-de-aceptación_40">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_40" title="Permanent link">&para;</a></h3>
@@ -7657,6 +7669,196 @@
 </tr>
 </tbody>
 </table>
+<h2 id="hu-176--elegir-la-vigencia-al-autorizar-el-teléfono">HU-17.6 — Elegir la vigencia al autorizar el teléfono<a class="headerlink" href="#hu-176--elegir-la-vigencia-al-autorizar-el-teléfono" title="Permanent link">&para;</a></h2>
+<p>Como Recursos Humanos general, quiero elegir cuánto tiempo dura la autorización de un teléfono, para dar permisos temporales o permanentes según el caso.</p>
+<h3 id="reglas-de-negocio_44">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_44" title="Permanent link">&para;</a></h3>
+<p><strong>RN-17.26</strong> Al autorizar un teléfono, Recursos Humanos general elige la vigencia de la autorización: "Para siempre", "Por horas" o "Hasta una fecha". "Para siempre" viene marcada por defecto.</p>
+<p><strong>RN-17.27</strong> "Para siempre" no vence: dura hasta que Recursos Humanos la revoque o hasta que la persona pida y se autorice una nueva autorización (por cambio de teléfono, de biometría o reinstalación).</p>
+<p><strong>RN-17.28</strong> "Por horas" es un número entero de 1 a 168 que cuenta desde el momento en que se autoriza.</p>
+<p><strong>RN-17.29</strong> "Hasta una fecha" es hoy o una fecha futura, y vence a las 23:59 de ese día.</p>
+<p><strong>RN-17.30</strong> Para calcular y comparar el vencimiento se usa la hora del servidor.</p>
+<p><strong>RN-17.31</strong> El sistema guarda el dato "Vence el" (fecha y hora), que queda vacío cuando la vigencia es "Para siempre". Cuando la persona intenta checar, InnovApp compara la hora del servidor con "Vence el"; si ya pasó, no la deja checar y no inserta nada en Biostar. El vencimiento no bloquea ni cambia nada en Biostar.</p>
+<p><strong>RN-17.32</strong> Una autorización cuyo "Vence el" ya pasó queda en estado "Vencida", distinto de "Revocada". El filtro por estado de la bandeja incluye "Vencida".</p>
+<p><strong>RN-17.33</strong> La bandeja muestra una columna "Vigencia" con "Para siempre" o "Vence: [fecha y hora]".</p>
+<p><strong>RN-17.34</strong> Cuando la autorización venció, InnovApp muestra "Tu autorización venció. Solicita una nueva." (texto por defecto; UI-UX puede cambiarlo) y la persona puede pedir una nueva autorización, igual que la primera vez.</p>
+<p><strong>RN-17.35</strong> La bitácora guarda la vigencia elegida, el "Vence el", quién autorizó y cuándo.</p>
+<p><strong>RN-17.36</strong> Revocar sigue funcionando en cualquier momento y cancela la vigencia.</p>
+<h3 id="criterios-de-aceptación_44">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_44" title="Permanent link">&para;</a></h3>
+<p><strong>CA-17.6.1 — Elegir la vigencia</strong> Dado que Recursos Humanos general va a autorizar una solicitud Cuando presiona Autorizar Entonces ve el selector de vigencia con "Para siempre" (marcada por defecto), "Por horas" y "Hasta una fecha".</p>
+<p><strong>CA-17.6.2 — Para siempre</strong> Dado que se autorizó con "Para siempre" Cuando pasa el tiempo Entonces la persona puede checar sin que la autorización venza.</p>
+<p><strong>CA-17.6.3 — Por horas</strong> Dado que se autorizó con 8 horas a las 10:00 Cuando la persona intenta checar antes de las 18:00 y después de las 18:00 Entonces puede checar antes y no puede después.</p>
+<p><strong>CA-17.6.4 — Horas válidas</strong> Dado que Recursos Humanos general elige "Por horas" Cuando captura un valor menor a 1, mayor a 168 o que no es entero Entonces el sistema no lo permite.</p>
+<p><strong>CA-17.6.5 — Hasta una fecha</strong> Dado que se autorizó hasta el 30 de noviembre Cuando la persona intenta checar el 30 de noviembre a las 23:00 y el 1 de diciembre a las 00:01 Entonces puede checar el 30 y no el 1 de diciembre.</p>
+<p><strong>CA-17.6.6 — Fecha válida</strong> Dado que Recursos Humanos general elige "Hasta una fecha" Cuando captura una fecha anterior a hoy Entonces el sistema no lo permite.</p>
+<p><strong>CA-17.6.7 — Checar con la autorización vencida</strong> Dado que la autorización venció Cuando la persona intenta checar Entonces no se le permite, no se inserta nada en Biostar y se compara con la hora del servidor, no con la del teléfono.</p>
+<p><strong>CA-17.6.8 — Estado Vencida</strong> Dado que una autorización venció Cuando Recursos Humanos general abre la bandeja Entonces la ve en estado "Vencida" y puede filtrar por ese estado.</p>
+<p><strong>CA-17.6.9 — Columna Vigencia</strong> Dado que hay autorizaciones con distintas vigencias Cuando Recursos Humanos general abre la bandeja Entonces cada una muestra "Para siempre" o "Vence: [fecha y hora]".</p>
+<p><strong>CA-17.6.10 — Aviso en la app y nueva solicitud</strong> Dado que la autorización de la persona venció Cuando abre InnovApp Entonces ve "Tu autorización venció. Solicita una nueva." y puede pedir una nueva autorización.</p>
+<p><strong>CA-17.6.11 — Bitácora</strong> Dado que Recursos Humanos general autoriza con una vigencia Cuando se consulta el registro Entonces aparecen la vigencia elegida, el "Vence el", quién autorizó y cuándo.</p>
+<p><strong>CA-17.6.12 — Revocar cancela la vigencia</strong> Dado que una autorización vigente tiene vencimiento Cuando Recursos Humanos general la revoca Entonces queda "Revocada" y la persona deja de poder checar de inmediato.</p>
+<p><strong>CA-17.6.13 — Biostar no cambia</strong> Dado que una autorización venció Cuando se revisa Biostar Entonces sus checadas anteriores siguen igual y no se bloqueó ni se modificó nada ahí.</p>
+<h3 id="casos-de-prueba_44">Casos de prueba<a class="headerlink" href="#casos-de-prueba_44" title="Permanent link">&para;</a></h3>
+<p><strong>CP-17.6.1 — Selector de vigencia (camino feliz)</strong> Verifica: CA-17.6.1 · RN-17.26 Dado que la solicitud de Ana está pendiente Cuando Recursos Humanos general presiona Autorizar Entonces ve las tres opciones y "Para siempre" está marcada.</p>
+<p><strong>CP-17.6.2 — Para siempre no vence (camino feliz)</strong> Verifica: CA-17.6.2 · RN-17.27 Dado que Ana se autorizó con "Para siempre" Cuando checa una semana después Entonces la checada se registra.</p>
+<p><strong>CP-17.6.3 — Por horas (camino feliz)</strong> Verifica: CA-17.6.3 · RN-17.28 Dado que Ana se autorizó con 8 horas a las 10:00 Cuando checa a las 17:59 y a las 18:01 Entonces la primera se registra y la segunda no.</p>
+<p><strong>CP-17.6.4 — Horas fuera de rango (error)</strong> Verifica: CA-17.6.4 · RN-17.28 Dado que Recursos Humanos general elige "Por horas" Cuando captura 0, 169 o 2.5 Entonces el sistema no lo permite.</p>
+<p><strong>CP-17.6.5 — Hasta una fecha (camino feliz)</strong> Verifica: CA-17.6.5 · RN-17.29 Dado que Ana se autorizó hasta el 30 de noviembre Cuando checa el 30 a las 23:00 y el 1 de diciembre a las 00:01 Entonces el 30 se registra y el 1 no.</p>
+<p><strong>CP-17.6.6 — Fecha pasada (error)</strong> Verifica: CA-17.6.6 · RN-17.29 Dado que Recursos Humanos general elige "Hasta una fecha" Cuando captura la fecha de ayer Entonces el sistema no lo permite.</p>
+<p><strong>CP-17.6.7 — Autorización vencida (error)</strong> Verifica: CA-17.6.7 · RN-17.31 Dado que la autorización de Ana venció Cuando intenta checar Entonces no se le permite y no se inserta nada en Biostar.</p>
+<p><strong>CP-17.6.8 — Hora del servidor (validación)</strong> Verifica: CA-17.6.7 · RN-17.30 Dado que el reloj del teléfono de Ana está atrasado una hora y su autorización ya venció Cuando intenta checar Entonces no se le permite, porque se usa la hora del servidor.</p>
+<p><strong>CP-17.6.9 — Estado Vencida y filtro (validación)</strong> Verifica: CA-17.6.8 · RN-17.32 Dado que hay autorizaciones vencidas, revocadas y vigentes Cuando Recursos Humanos general filtra por "Vencida" Entonces ve solo las vencidas, no las revocadas.</p>
+<p><strong>CP-17.6.10 — Columna Vigencia (validación)</strong> Verifica: CA-17.6.9 · RN-17.33 Dado que Ana tiene "Para siempre" y Luis vence el 30 de noviembre a las 23:59 Cuando Recursos Humanos general abre la bandeja Entonces Ana muestra "Para siempre" y Luis muestra "Vence: 30/11/2026 23:59".</p>
+<p><strong>CP-17.6.11 — Aviso al vencer y nueva solicitud (alternativo)</strong> Verifica: CA-17.6.10 · RN-17.34 Dado que la autorización de Ana venció Cuando abre InnovApp y pide una nueva autorización Entonces ve el aviso y se crea una solicitud pendiente nueva.</p>
+<p><strong>CP-17.6.12 — Bitácora de la vigencia (validación)</strong> Verifica: CA-17.6.11 · RN-17.35 Dado que Recursos Humanos general autorizó a Ana por 8 horas Cuando se consulta el registro Entonces aparecen la vigencia, el vencimiento, quién autorizó y cuándo.</p>
+<p><strong>CP-17.6.13 — Revocar una autorización con vencimiento (alternativo)</strong> Verifica: CA-17.6.12 · RN-17.36 Dado que Ana tiene una autorización por 8 horas con 3 horas restantes Cuando Recursos Humanos general la revoca Entonces queda "Revocada" y Ana no puede checar.</p>
+<p><strong>CP-17.6.14 — Biostar no se modifica (validación)</strong> Verifica: CA-17.6.13 · RN-17.31 Dado que la autorización de Ana venció Cuando se revisa Biostar Entonces sus checadas anteriores siguen igual y no hay ningún bloqueo.</p>
+<table>
+<thead>
+<tr>
+<th>CA</th>
+<th>Caso(s) de prueba</th>
+<th>Escenarios cubiertos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-17.6.1</td>
+<td>CP-17.6.1</td>
+<td>Camino feliz</td>
+</tr>
+<tr>
+<td>CA-17.6.2</td>
+<td>CP-17.6.2</td>
+<td>Camino feliz</td>
+</tr>
+<tr>
+<td>CA-17.6.3</td>
+<td>CP-17.6.3</td>
+<td>Camino feliz</td>
+</tr>
+<tr>
+<td>CA-17.6.4</td>
+<td>CP-17.6.4</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>CA-17.6.5</td>
+<td>CP-17.6.5</td>
+<td>Camino feliz</td>
+</tr>
+<tr>
+<td>CA-17.6.6</td>
+<td>CP-17.6.6</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>CA-17.6.7</td>
+<td>CP-17.6.7, CP-17.6.8</td>
+<td>Error, Validación</td>
+</tr>
+<tr>
+<td>CA-17.6.8</td>
+<td>CP-17.6.9</td>
+<td>Validación</td>
+</tr>
+<tr>
+<td>CA-17.6.9</td>
+<td>CP-17.6.10</td>
+<td>Validación</td>
+</tr>
+<tr>
+<td>CA-17.6.10</td>
+<td>CP-17.6.11</td>
+<td>Alternativo</td>
+</tr>
+<tr>
+<td>CA-17.6.11</td>
+<td>CP-17.6.12</td>
+<td>Validación</td>
+</tr>
+<tr>
+<td>CA-17.6.12</td>
+<td>CP-17.6.13</td>
+<td>Alternativo</td>
+</tr>
+<tr>
+<td>CA-17.6.13</td>
+<td>CP-17.6.14</td>
+<td>Validación</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hu-177--ampliar-la-vigencia-de-una-autorización">HU-17.7 — Ampliar la vigencia de una autorización<a class="headerlink" href="#hu-177--ampliar-la-vigencia-de-una-autorización" title="Permanent link">&para;</a></h2>
+<p>Como Recursos Humanos general, quiero ampliar la vigencia de una autorización vigente, para extender el permiso sin pedirle a la persona una solicitud nueva.</p>
+<h3 id="reglas-de-negocio_45">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_45" title="Permanent link">&para;</a></h3>
+<p><strong>RN-17.37</strong> En una autorización vigente (Autorizada y que no ha vencido), Recursos Humanos general puede ampliar la vigencia con el botón "Ampliar vigencia".</p>
+<p><strong>RN-17.38</strong> Al ampliar se usan las mismas opciones: "Por horas" se suma al vencimiento actual (de 1 a 168 horas por ampliación); "Hasta una fecha" debe ser posterior al vencimiento actual; "Para siempre" quita el vencimiento. No hay tope total.</p>
+<p><strong>RN-17.39</strong> Solo se puede ampliar, no acortar. Para quitar el permiso antes de tiempo se revoca.</p>
+<p><strong>RN-17.40</strong> Una autorización vencida no se amplía: la persona solicita una nueva autorización.</p>
+<p><strong>RN-17.41</strong> La ampliación aplica de inmediato, sin que la persona haga nada. La bitácora registra quién amplió, cuándo, la vigencia anterior y la nueva.</p>
+<h3 id="criterios-de-aceptación_45">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_45" title="Permanent link">&para;</a></h3>
+<p><strong>CA-17.7.1 — Ampliar por horas</strong> Dado que una autorización vence a las 18:00 Cuando Recursos Humanos general la amplía 4 horas Entonces vence a las 22:00.</p>
+<p><strong>CA-17.7.2 — Ampliar hasta una fecha</strong> Dado que una autorización vence el 30 de noviembre Cuando Recursos Humanos general la amplía hasta el 5 de diciembre Entonces vence el 5 de diciembre a las 23:59.</p>
+<p><strong>CA-17.7.3 — Ampliar a Para siempre</strong> Dado que una autorización tiene vencimiento Cuando Recursos Humanos general la amplía a "Para siempre" Entonces ya no vence.</p>
+<p><strong>CA-17.7.4 — No se acorta</strong> Dado que una autorización vence el 30 de noviembre Cuando Recursos Humanos general intenta ampliarla hasta el 25 de noviembre Entonces el sistema no lo permite.</p>
+<p><strong>CA-17.7.5 — Una vencida no se amplía</strong> Dado que una autorización está vencida Cuando Recursos Humanos general la abre en la bandeja Entonces no tiene la opción de ampliar y la persona debe solicitar una nueva.</p>
+<p><strong>CA-17.7.6 — Bitácora de la ampliación</strong> Dado que Recursos Humanos general amplió una autorización Cuando se consulta el registro Entonces aparecen quién amplió, cuándo, la vigencia anterior y la nueva.</p>
+<p><strong>CA-17.7.7 — La persona no hace nada</strong> Dado que Recursos Humanos general amplió la autorización Cuando la persona vuelve a checar Entonces puede hacerlo sin pedir una nueva solicitud.</p>
+<h3 id="casos-de-prueba_45">Casos de prueba<a class="headerlink" href="#casos-de-prueba_45" title="Permanent link">&para;</a></h3>
+<p><strong>CP-17.7.1 — Ampliar 4 horas (camino feliz)</strong> Verifica: CA-17.7.1 · RN-17.38 Dado que la autorización de Ana vence a las 18:00 Cuando Recursos Humanos general la amplía 4 horas Entonces vence a las 22:00.</p>
+<p><strong>CP-17.7.2 — Ampliar hasta una fecha posterior (camino feliz)</strong> Verifica: CA-17.7.2 · RN-17.38 Dado que la autorización de Ana vence el 30 de noviembre Cuando Recursos Humanos general la amplía hasta el 5 de diciembre Entonces vence el 5 de diciembre a las 23:59.</p>
+<p><strong>CP-17.7.3 — Ampliar a Para siempre (alternativo)</strong> Verifica: CA-17.7.3 · RN-17.38 Dado que la autorización de Ana tiene vencimiento Cuando Recursos Humanos general elige "Para siempre" Entonces el vencimiento se quita.</p>
+<p><strong>CP-17.7.4 — Fecha anterior al vencimiento (error)</strong> Verifica: CA-17.7.4 · RN-17.39 Dado que la autorización de Ana vence el 30 de noviembre Cuando Recursos Humanos general elige el 25 de noviembre Entonces el sistema no lo permite.</p>
+<p><strong>CP-17.7.5 — Horas de ampliación fuera de rango (error)</strong> Verifica: CA-17.7.1 · RN-17.38 Dado que Recursos Humanos general amplía por horas Cuando captura 0 o 169 Entonces el sistema no lo permite.</p>
+<p><strong>CP-17.7.6 — Ampliar una vencida (error)</strong> Verifica: CA-17.7.5 · RN-17.40 Dado que la autorización de Ana está vencida Cuando Recursos Humanos general la abre Entonces no tiene la opción de ampliar.</p>
+<p><strong>CP-17.7.7 — Bitácora de la ampliación (validación)</strong> Verifica: CA-17.7.6 · RN-17.41 Dado que Recursos Humanos general amplió la autorización de Ana Cuando se consulta el registro Entonces aparecen quién amplió, cuándo, la vigencia anterior y la nueva.</p>
+<p><strong>CP-17.7.8 — La persona sigue checando (validación)</strong> Verifica: CA-17.7.7 · RN-17.41 Dado que Recursos Humanos general amplió la autorización de Ana Cuando Ana checa después del vencimiento original Entonces la checada se registra sin una solicitud nueva.</p>
+<table>
+<thead>
+<tr>
+<th>CA</th>
+<th>Caso(s) de prueba</th>
+<th>Escenarios cubiertos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA-17.7.1</td>
+<td>CP-17.7.1, CP-17.7.5</td>
+<td>Camino feliz, Error</td>
+</tr>
+<tr>
+<td>CA-17.7.2</td>
+<td>CP-17.7.2</td>
+<td>Camino feliz</td>
+</tr>
+<tr>
+<td>CA-17.7.3</td>
+<td>CP-17.7.3</td>
+<td>Alternativo</td>
+</tr>
+<tr>
+<td>CA-17.7.4</td>
+<td>CP-17.7.4</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>CA-17.7.5</td>
+<td>CP-17.7.6</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>CA-17.7.6</td>
+<td>CP-17.7.7</td>
+<td>Validación</td>
+</tr>
+<tr>
+<td>CA-17.7.7</td>
+<td>CP-17.7.8</td>
+<td>Validación</td>
+</tr>
+</tbody>
+</table>
 <h1 id="rf-18--alternativa-y-revisión-supervisada-por-recursos-humanos">RF-18 — Alternativa y revisión supervisada por Recursos Humanos<a class="headerlink" href="#rf-18--alternativa-y-revisión-supervisada-por-recursos-humanos" title="Permanent link">&para;</a></h1>
 <table>
 <thead>
@@ -7686,17 +7888,17 @@
 <p>El sistema deberá contar con una alternativa y con una revisión supervisada por Recursos Humanos para las fallas de la checada móvil (por ejemplo, biometría bloqueada, teléfono perdido o equipo incompatible) y para las marcas que requieran corrección. Un fallo técnico no se convierte automáticamente en falta laboral. El canal, los responsables y los plazos se concretarán en el análisis.</p>
 <h2 id="hu-181--revisar-las-fallas-con-apoyo-de-recursos-humanos">HU-18.1 — Revisar las fallas con apoyo de Recursos Humanos<a class="headerlink" href="#hu-181--revisar-las-fallas-con-apoyo-de-recursos-humanos" title="Permanent link">&para;</a></h2>
 <p>Como empleado, quiero que Recursos Humanos revise mi caso cuando la app falla, para que mi asistencia se registre bien.</p>
-<h3 id="reglas-de-negocio_44">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_44" title="Permanent link">&para;</a></h3>
+<h3 id="reglas-de-negocio_46">Reglas de negocio<a class="headerlink" href="#reglas-de-negocio_46" title="Permanent link">&para;</a></h3>
 <p><strong>RN-18.1</strong> Un fallo técnico de la checada móvil no se convierte automáticamente en falta laboral.</p>
 <p><strong>RN-18.2</strong> Las fallas y las marcas que requieren corrección tienen una alternativa y una revisión supervisada por Recursos Humanos.</p>
 <p><strong>RN-18.3</strong> Los casos de teléfono perdido, cambio de teléfono, cambio de biometría o equipo incompatible se atienden con una nueva solicitud en "Autorización Asistencia Remota" (RF-17).</p>
 <p><strong>RN-18.4</strong> Cada falla, alternativa y corrección queda registrada con la fecha, la persona y quien la aprobó.</p>
-<h3 id="criterios-de-aceptación_44">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_44" title="Permanent link">&para;</a></h3>
+<h3 id="criterios-de-aceptación_46">Criterios de Aceptación<a class="headerlink" href="#criterios-de-aceptación_46" title="Permanent link">&para;</a></h3>
 <p><strong>CA-18.1.1 — Alternativa ante una falla</strong> Dado que un empleado no puede checar por una falla (por ejemplo, biometría bloqueada, teléfono perdido o equipo incompatible) Cuando Recursos Humanos revisa el caso Entonces existe una alternativa supervisada para registrar su asistencia.</p>
 <p><strong>CA-18.1.2 — Sin falta automática</strong> Dado que ocurre un fallo técnico en la checada móvil Cuando se registra la incidencia Entonces el sistema no la convierte automáticamente en falta laboral.</p>
 <p><strong>CA-18.1.3 — Marca por corregir</strong> Dado que una marca requiere corrección Cuando Recursos Humanos la revisa Entonces la corrección queda bajo su supervisión.</p>
 <p><strong>CA-18.1.4 — Registro de la revisión</strong> Dado que Recursos Humanos aprueba una alternativa o corrección Cuando se guarda Entonces queda registrada con fecha, persona y aprobador.</p>
-<h3 id="casos-de-prueba_44">Casos de prueba<a class="headerlink" href="#casos-de-prueba_44" title="Permanent link">&para;</a></h3>
+<h3 id="casos-de-prueba_46">Casos de prueba<a class="headerlink" href="#casos-de-prueba_46" title="Permanent link">&para;</a></h3>
 <p><strong>CP-18.1.1 — Biometría bloqueada (alternativo)</strong> Verifica: CA-18.1.1 · RN-18.2 Dado que la biometría del teléfono de Ana está bloqueada Cuando Recursos Humanos revisa su caso Entonces hay una alternativa supervisada para registrar su asistencia.</p>
 <p><strong>CP-18.1.2 — Teléfono perdido (alternativo)</strong> Verifica: CA-18.1.1 · RN-18.2 Dado que Luis perdió su teléfono Cuando Recursos Humanos revisa su caso Entonces hay una alternativa supervisada para registrar su asistencia.</p>
 <p><strong>CP-18.1.3 — Falla técnica no es falta (validación)</strong> Verifica: CA-18.1.2 · RN-18.1 Dado que la app falló y Ana no pudo checar Cuando se registra la incidencia Entonces el sistema no la marca como falta laboral.</p>
@@ -7924,8 +8126,8 @@
 <tr>
 <td>OBJ-3, OBJ-4</td>
 <td>RF-17</td>
-<td>HU-17.1 a HU-17.5</td>
-<td>CA-17.1.1 a CA-17.5.7</td>
+<td>HU-17.1 a HU-17.7</td>
+<td>CA-17.1.1 a CA-17.7.7</td>
 <td>Should</td>
 <td>Propuesto</td>
 </tr>
@@ -8031,6 +8233,11 @@
 <td>SUP-13</td>
 <td>El número de nómina es válido cuando tiene valor; no se exige otro formato.</td>
 <td>Habría que definir el formato y revisar los números existentes.</td>
+</tr>
+<tr>
+<td>SUP-14</td>
+<td>El vencimiento de la autorización se controla solo en InnovApp y Business Suite, con la hora del servidor; no bloquea ni cambia nada en Biostar.</td>
+<td>Habría que definir cómo se bloquea en Biostar y qué pasa con la persona en el checador físico.</td>
 </tr>
 </tbody>
 </table>
@@ -8266,6 +8473,13 @@
 <td>Alta</td>
 <td>Alto</td>
 <td>Configurar sucursales o asignar el permiso especial antes del arranque (DEP-14).</td>
+</tr>
+<tr>
+<td>RGO-21</td>
+<td>Una autorización con vigencia corta puede dejar sin checar a quien no se entera del vencimiento, y aumenta las solicitudes nuevas en la bandeja.</td>
+<td>Media</td>
+<td>Medio</td>
+<td>Usar "Para siempre" o vigencias largas como lo normal, y avisar en la app cuando la autorización venció (RN-17.34).</td>
 </tr>
 </tbody>
 </table>
